@@ -4,6 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>South Korea Family Adventure</title>
+<script>
+// Prevent the browser from restoring the old scroll position on a full refresh.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+const navigationEntry = performance.getEntriesByType('navigation')[0];
+if (navigationEntry && navigationEntry.type === 'reload') {
+  // A refreshed URL may still contain the last section's #anchor.
+  history.replaceState(null, '', location.pathname + location.search);
+  window.addEventListener('load', () => {
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+  });
+}
+</script>
 <style>
 :root{--pink:#e84c88;--blue:#2787b8;--bg:#fff8ed;--card:#fff;--dark:#243447;--mint:#dff5e8;--coral:#ffb08a;--sun:#ffd166}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -23,18 +37,13 @@ nav a:hover,nav a:focus{background:#e5f5f2;color:#d44479}
 .card{background:var(--card);border:1px solid #e6edf0;border-radius:16px;padding:22px;box-shadow:0 8px 22px rgba(36,52,71,.08);margin-bottom:20px}
 .card h3{color:#287c91;margin-bottom:10px}.card p{margin:10px 0}.card ul{padding-left:22px}.card li{padding:2px 0}
 .accommodation-summary{margin-top:24px;padding:24px;background:linear-gradient(135deg,#fff,#fff0f4);border:1px solid #f3dbe4;border-radius:20px;box-shadow:0 8px 22px rgba(88,74,89,.1)}
-.accommodation-summary h2{color:#d44479;margin-bottom:16px;font-size:1.6rem}
-.stay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.stay{padding:16px;background:#fff;border-radius:14px;border:1px solid #e6edf0}
-.stay h3{color:#287c91;margin-bottom:5px}.trip-total{margin-top:16px;font-weight:bold;color:#38556b}
-.guide-list li{list-style:none;display:flex;align-items:flex-start;gap:9px;margin:5px 0;padding:4px 8px;border-radius:9px;transition:background .15s}
-.guide-list li:hover{background:#f1faf7}.guide-list input[type=checkbox]{flex:0 0 auto;margin-top:5px}.guide-list li:has(input:checked){color:#718096;text-decoration:line-through}
+.accommodation-summary h2{color:#d44479;margin-bottom:16px;font-size:1.6rem}.stay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.stay{padding:16px;background:#fff;border-radius:14px;border:1px solid #e6edf0}.stay h3{color:#287c91;margin-bottom:5px}.trip-total{margin-top:16px;font-weight:bold;color:#38556b}
+.guide-list li{list-style:none;display:flex;align-items:flex-start;gap:9px;margin:5px 0;padding:4px 8px;border-radius:9px;transition:background .15s}.guide-list li:hover{background:#f1faf7}.guide-list input[type=checkbox]{flex:0 0 auto;margin-top:5px}.guide-list li:has(input:checked){color:#718096;text-decoration:line-through}
 .prep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:6px 18px}.prep-card h3{font-size:1.12rem}.prep-card ul{padding:0}.prep-card li{list-style:none;display:flex;align-items:flex-start;gap:10px;padding:7px 8px;border-radius:9px}.prep-card li:hover{background:#f1faf7}.prep-card input{flex:0 0 auto;margin-top:5px}.prep-card li:has(input:checked){color:#718096;text-decoration:line-through}
 .day-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);grid-template-areas:"heading photo" "notes photo";grid-template-rows:auto 1fr;align-items:stretch;background:linear-gradient(135deg,#fff 0%,#f3fbf9 100%);border:1px solid #dcece9;border-radius:20px;overflow:hidden;margin-bottom:24px;box-shadow:0 10px 28px rgba(36,70,83,.12)}
 .day-card img{grid-area:photo;width:100%;height:100%;min-height:320px;object-fit:cover;display:block}.day-header{grid-area:heading;padding:22px 24px 8px}.day-header h3{color:#237f9e;font-size:1.25rem}.day-card>.card{grid-area:notes;margin:0 14px 14px;padding:18px 20px;background:#fff;border-color:#edf0e9;box-shadow:none}
 .map-btn{display:inline-block;margin:12px 8px 0 0;text-decoration:none;padding:10px 15px;background:linear-gradient(135deg,#348fbd,#36a995);color:white;border-radius:22px;font-weight:bold;box-shadow:0 4px 10px rgba(40,130,156,.2);transition:transform .2s,filter .2s}.map-btn:hover{transform:translateY(-2px);filter:saturate(1.2)}
-button{background:var(--pink);color:white;border:none;padding:10px 15px;border-radius:25px;cursor:pointer}input[type=checkbox]{accent-color:#e84c88}label{line-height:2}
-footer{margin-top:60px;background:#21475a;color:white;text-align:center;padding:35px}
+input[type=checkbox]{accent-color:#e84c88}label{line-height:2}footer{margin-top:60px;background:#21475a;color:white;text-align:center;padding:35px}
 @media(max-width:700px){header{padding:78px 18px 90px}.container{padding:16px}.day-card{grid-template-columns:1fr;grid-template-areas:"heading" "photo" "notes";grid-template-rows:auto auto auto}.day-card img{height:240px;min-height:0}.day-header{padding:18px 18px 8px}.day-card>.card{margin:0 10px 12px;padding:17px}.stats{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}}
 </style>
 </head>
@@ -77,8 +86,6 @@ footer{margin-top:60px;background:#21475a;color:white;text-align:center;padding:
 </div>
 <footer>🇰🇷 Make memories, eat well, and enjoy your Korea adventure! ✈️</footer>
 <script>
-history.scrollRestoration='manual';
-window.addEventListener('pageshow',()=>{if(!location.hash)window.scrollTo(0,0)});
 document.querySelectorAll('#checklist .trip-checkbox').forEach((checkbox,index)=>{const key='trip-'+index;checkbox.checked=localStorage.getItem(key)==='true';checkbox.addEventListener('change',()=>localStorage.setItem(key,checkbox.checked));});
 document.querySelectorAll('#food, #shopping, #convenience, #kids').forEach(section=>{section.querySelectorAll('.card ul').forEach((list,listIndex)=>{list.classList.add('guide-list');list.querySelectorAll('li').forEach((item,itemIndex)=>{const key=`guide-${section.id}-${listIndex}-${itemIndex}`;const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.setAttribute('aria-label',`Mark ${item.textContent.trim()} complete`);checkbox.checked=localStorage.getItem(key)==='true';checkbox.addEventListener('change',()=>localStorage.setItem(key,checkbox.checked));item.prepend(checkbox);});});});
 document.querySelectorAll('[data-prep]').forEach(checkbox=>{const key=`prep-${checkbox.dataset.prep}`;checkbox.checked=localStorage.getItem(key)==='true';checkbox.addEventListener('change',()=>localStorage.setItem(key,checkbox.checked));});
