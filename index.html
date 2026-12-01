@@ -1,21 +1,259 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Korea Planning Test</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>South Korea Family Adventure</title>
+
 <style>
+
+:root{
+  --pink:#e84c88;
+  --blue:#3f88ff;
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --dark:#222;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
 body{
-  font-family: Arial, sans-serif;
+  font-family:Arial, Helvetica, sans-serif;
+  background:var(--bg);
+  color:#333;
+}
+
+header{
+  background:linear-gradient(
+    rgba(0,0,0,.45),
+    rgba(0,0,0,.45)
+  ),
+  url('https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1600&q=80');
+  background-size:cover;
+  background-position:center;
+  color:white;
+  text-align:center;
+  padding:100px 20px;
+}
+
+header h1{
+  font-size:3rem;
+  margin-bottom:15px;
+}
+
+header p{
+  font-size:1.2rem;
+}
+
+nav{
+  position:sticky;
+  top:0;
+  background:white;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  padding:15px;
+  box-shadow:0 2px 8px rgba(0,0,0,.1);
+  z-index:1000;
+}
+
+nav a{
+  text-decoration:none;
+  font-weight:bold;
+  color:#444;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:20px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:20px;
+  margin-top:-50px;
+}
+
+.stat{
+  background:white;
+  border-radius:12px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+.stat h2{
+  color:var(--pink);
+}
+
+.section-title{
+  margin-top:50px;
+  margin-bottom:20px;
+  color:var(--pink);
+}
+
+.card{
+  background:white;
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+  margin-bottom:20px;
+}
+
+.day-card{
+  background:white;
+  border-radius:16px;
+  overflow:hidden;
+  margin-bottom:20px;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+.day-card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+}
+
+.day-header{
+  padding:20px;
+}
+
+.day-header h3{
+  color:var(--blue);
+}
+
+ul{
+  padding-left:20px;
+}
+
+button{
+  background:var(--pink);
+  color:white;
+  border:none;
+  padding:10px 15px;
+  border-radius:25px;
+  cursor:pointer;
+}
+
+.map-btn{
+  display:inline-block;
+  margin-top:10px;
+  text-decoration:none;
+  padding:10px 15px;
+  background:var(--blue);
+  color:white;
+  border-radius:20px;
+}
+
+footer{
+  margin-top:60px;
+  background:#111;
+  color:white;
   text-align:center;
   padding:40px;
-  background:#f5f5f5;
 }
-h1{
-  color:#e84c88;
+
+@media(max-width:768px){
+
+header h1{
+  font-size:2rem;
 }
+
+nav{
+  flex-wrap:wrap;
+}
+
+}
+
 </style>
 </head>
+
 <body>
-<h1>🇰🇷 Korea Planning Website Working!</h1>
-<p>If you can see this styled page, GitHub Pages is working correctly.</p>
-</body>
-</html>
+
+<header>
+
+<h1>🇰🇷 South Korea Family Adventure</h1>
+
+<p>25 March – 6 April</p>
+
+<p>3 Adults • 4 Kids • Seoul • Busan • Gyeongju</p>
+
+</header>
+
+<nav>
+<a href="#overview">Overview</a>
+<a href="#itinerary">Itinerary</a>
+<a href="#food">Food</a>
+<a href="#shopping">Shopping</a>
+<a href="#checklist">Checklist</a>
+</nav>
+
+<div class="container">
+
+<section id="overview">
+
+<div class="stats">
+
+<div class="stat">
+<h2>13</h2>
+<p>Days</p>
+</div>
+
+<div class="stat">
+<h2>3</h2>
+<p>Cities</p>
+</div>
+
+<div class="stat">
+<h2>2</h2>
+<p>Theme Parks</p>
+</div>
+
+<div class="stat">
+<h2>2</h2>
+<p>Seafood Nights</p>
+</div>
+
+<div class="stat">
+<h2>1</h2>
+<p>Tea House</p>
+</div>
+
+</div>
+
+<h2 class="section-title">
+Trip Overview
+</h2>
+
+<div class="card">
+
+<p>
+Accommodation:
+</p>
+
+<ul>
+<li>25–29 Mar: My Comfortable House</li>
+<li>29 Mar–1 Apr: Soban Stay Busan</li>
+<li>1–6 Apr: Hongdae 5 Min 3BR Stay</li>
+</ul>
+
+</div>
+
+</section>
+
+<section id="itinerary">
+
+<h2 class="section-title">
+Daily Itinerary
+</h2>
